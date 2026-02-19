@@ -1,5 +1,7 @@
 #include "Cache.h"
 
+#include <cmath>
+
 Cache::Cache(unsigned long size, unsigned long block_size, unsigned int associativity) {
   m_size = size;
   m_block_size = block_size;
@@ -14,5 +16,8 @@ Cache::Cache(unsigned long size, unsigned long block_size, unsigned int associat
 }
 
 bool Cache::access(unsigned long address) {
-
+    unsigned int index_bits = (unsigned int) (std::log(m_number_of_sets) / std::log(2.0));
+    unsigned long index_mask = (1 << index_bits) - 1;
+    unsigned long index = address & index_mask;
+    return m_block_sets[index].access(address >> index_bits);
 }

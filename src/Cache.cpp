@@ -16,6 +16,7 @@ Cache::Cache(unsigned long size, unsigned long block_size, unsigned int associat
 }
 
 bool Cache::access(unsigned long address) {
+    address >>= 2; // remove the "padding"
     unsigned int index_bits = (unsigned int) (std::log(m_number_of_sets) / std::log(2.0));
     unsigned long index_mask = (1 << index_bits) - 1;
     unsigned long index = address & index_mask;
